@@ -97,7 +97,7 @@ jobs:
 
   build-windows:
     name: Build Windows Desktop (x64 ZIP)
-    runs-on: windows-latest
+    runs-on: windows-2022
     environment: BUILD
     outputs:
       version: ${{ steps.get_version.outputs.VERSION }}
@@ -107,9 +107,8 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Expose Git unzip to the runner PATH
-        shell: pwsh
-        run: Add-Content -Path $env:GITHUB_PATH -Value "C:\Program Files\Git\usr\bin"
+      - name: Install unzip (required by flutter-action)
+        run: choco install unzip -y --no-progress
 
       - name: Set up Flutter
         uses: subosito/flutter-action@v2
