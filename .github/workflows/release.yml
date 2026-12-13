@@ -37,6 +37,7 @@ jobs:
         uses: subosito/flutter-action@v2
         with:
           channel: 'stable'
+          flutter-version: '3.47.6'
           cache: true
 
       - name: Install Linux build dependencies & libmpv
@@ -106,10 +107,15 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      - name: Expose Git unzip to the runner PATH
+        shell: pwsh
+        run: Add-Content -Path $env:GITHUB_PATH -Value "C:\Program Files\Git\usr\bin"
+
       - name: Set up Flutter
         uses: subosito/flutter-action@v2
         with:
           channel: 'stable'
+          flutter-version: '3.47.6'
           cache: true
 
       - name: Install Flutter dependencies
