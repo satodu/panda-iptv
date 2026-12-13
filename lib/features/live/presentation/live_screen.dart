@@ -2,6 +2,7 @@ import 'dart:async';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import '../../../core/widgets/native_input_field.dart';
 import '../../../core/localization/app_localizations.dart';
 import '../../../core/storage/favorite_item.dart';
 import '../../../core/storage/favorites_service.dart';
@@ -236,41 +237,48 @@ class _LiveScreenState extends State<LiveScreen> {
             Expanded(
               child: SizedBox(
                 height: 40,
-                child: TextField(
+                child: NativeInputField(
                   controller: _searchController,
+                  hint: context.tr('live.search_hint'),
                   autofocus: true,
-                  textInputAction: TextInputAction.search,
                   onSubmitted: (val) => _performSearch(val, live),
                   onChanged: (val) => _onSearchChanged(val, live),
-                  style: AppTypography.body(fontSize: 13),
-                  decoration: InputDecoration(
-                    hintText: context.tr('live.search_hint'),
-                    hintStyle: AppTypography.mono(fontSize: 11, color: AppColors.textDisabled),
-                    prefixIcon: IconButton(
-                      icon: const Icon(Icons.search_rounded, size: 18, color: AppColors.accentPrimary),
-                      tooltip: context.tr('common.search'),
-                      onPressed: () => _performSearch(_searchController.text, live),
-                    ),
-                    suffixIcon: hasSearch
-                        ? IconButton(
-                            icon: const Icon(Icons.clear_rounded, size: 16, color: AppColors.textMuted),
-                            onPressed: () => _clearSearch(live),
-                          )
-                        : null,
-                    contentPadding: const EdgeInsets.symmetric(vertical: 0, horizontal: 12),
-                    filled: true,
-                    fillColor: AppColors.surfaceHover,
-                    border: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(8),
-                      borderSide: const BorderSide(color: AppColors.borderHairline),
-                    ),
-                    enabledBorder: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(8),
-                      borderSide: const BorderSide(color: AppColors.borderHairline),
-                    ),
-                    focusedBorder: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(8),
-                      borderSide: const BorderSide(color: AppColors.accentPrimary),
+                  builder: (focusNode) => TextField(
+                    controller: _searchController,
+                    autofocus: true,
+                    textInputAction: TextInputAction.search,
+                    onSubmitted: (val) => _performSearch(val, live),
+                    onChanged: (val) => _onSearchChanged(val, live),
+                    style: AppTypography.body(fontSize: 13),
+                    decoration: InputDecoration(
+                      hintText: context.tr('live.search_hint'),
+                      hintStyle: AppTypography.mono(fontSize: 11, color: AppColors.textDisabled),
+                      prefixIcon: IconButton(
+                        icon: const Icon(Icons.search_rounded, size: 18, color: AppColors.accentPrimary),
+                        tooltip: context.tr('common.search'),
+                        onPressed: () => _performSearch(_searchController.text, live),
+                      ),
+                      suffixIcon: hasSearch
+                          ? IconButton(
+                              icon: const Icon(Icons.clear_rounded, size: 16, color: AppColors.textMuted),
+                              onPressed: () => _clearSearch(live),
+                            )
+                          : null,
+                      contentPadding: const EdgeInsets.symmetric(vertical: 0, horizontal: 12),
+                      filled: true,
+                      fillColor: AppColors.surfaceHover,
+                      border: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(8),
+                        borderSide: const BorderSide(color: AppColors.borderHairline),
+                      ),
+                      enabledBorder: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(8),
+                        borderSide: const BorderSide(color: AppColors.borderHairline),
+                      ),
+                      focusedBorder: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(8),
+                        borderSide: const BorderSide(color: AppColors.accentPrimary),
+                      ),
                     ),
                   ),
                 ),
@@ -403,40 +411,46 @@ class _LiveScreenState extends State<LiveScreen> {
             SizedBox(
               width: 240,
               height: 38,
-              child: TextField(
+              child: NativeInputField(
                 controller: _searchController,
-                textInputAction: TextInputAction.search,
+                hint: context.tr('live.search_desktop_hint'),
                 onSubmitted: (val) => _performSearch(val, live),
                 onChanged: (val) => _onSearchChanged(val, live),
-                style: AppTypography.body(fontSize: 13),
-                decoration: InputDecoration(
-                  hintText: context.tr('live.search_desktop_hint'),
-                  hintStyle: AppTypography.mono(fontSize: 11, color: AppColors.textDisabled),
-                  prefixIcon: IconButton(
-                    icon: const Icon(Icons.search_rounded, size: 18, color: AppColors.textMuted),
-                    tooltip: context.tr('common.search'),
-                    onPressed: () => _performSearch(_searchController.text, live),
-                  ),
-                  suffixIcon: hasSearch
-                      ? IconButton(
-                          icon: const Icon(Icons.clear_rounded, size: 16, color: AppColors.textMuted),
-                          onPressed: () => _clearSearch(live),
-                        )
-                      : null,
-                  contentPadding: const EdgeInsets.symmetric(vertical: 0, horizontal: 12),
-                  filled: true,
-                  fillColor: AppColors.surfaceHover,
-                  border: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(8),
-                    borderSide: const BorderSide(color: AppColors.borderHairline),
-                  ),
-                  enabledBorder: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(8),
-                    borderSide: const BorderSide(color: AppColors.borderHairline),
-                  ),
-                  focusedBorder: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(8),
-                    borderSide: const BorderSide(color: AppColors.accentPrimary),
+                builder: (focusNode) => TextField(
+                  controller: _searchController,
+                  textInputAction: TextInputAction.search,
+                  onSubmitted: (val) => _performSearch(val, live),
+                  onChanged: (val) => _onSearchChanged(val, live),
+                  style: AppTypography.body(fontSize: 13),
+                  decoration: InputDecoration(
+                    hintText: context.tr('live.search_desktop_hint'),
+                    hintStyle: AppTypography.mono(fontSize: 11, color: AppColors.textDisabled),
+                    prefixIcon: IconButton(
+                      icon: const Icon(Icons.search_rounded, size: 18, color: AppColors.textMuted),
+                      tooltip: context.tr('common.search'),
+                      onPressed: () => _performSearch(_searchController.text, live),
+                    ),
+                    suffixIcon: hasSearch
+                        ? IconButton(
+                            icon: const Icon(Icons.clear_rounded, size: 16, color: AppColors.textMuted),
+                            onPressed: () => _clearSearch(live),
+                          )
+                        : null,
+                    contentPadding: const EdgeInsets.symmetric(vertical: 0, horizontal: 12),
+                    filled: true,
+                    fillColor: AppColors.surfaceHover,
+                    border: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(8),
+                      borderSide: const BorderSide(color: AppColors.borderHairline),
+                    ),
+                    enabledBorder: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(8),
+                      borderSide: const BorderSide(color: AppColors.borderHairline),
+                    ),
+                    focusedBorder: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(8),
+                      borderSide: const BorderSide(color: AppColors.accentPrimary),
+                    ),
                   ),
                 ),
               ),

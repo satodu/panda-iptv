@@ -1,6 +1,8 @@
 {
   "app_name": "PANDA IPTV.",
   "common": {
+    "native_input_confirm": "CONFIRM",
+    "native_input_cancel": "CANCEL",
     "retry": "TRY AGAIN.",
     "cancel": "CANCEL.",
     "all": "ALL",
@@ -12,6 +14,8 @@
     "clear_search_filters": "CLEAR SEARCH & FILTERS."
   },
   "auth": {
+    "native_keyboard_on": "KEYBOARD STUCK? USE NATIVE MODE.",
+    "native_keyboard_off": "BACK TO DEFAULT KEYBOARD.",
     "title": "RESTRICTED ACCESS.",
     "server": "SERVER",
     "username": "USERNAME",
@@ -71,7 +75,22 @@
     "watch_now": "WATCH NOW.",
     "director": "DIRECTOR",
     "cast": "CAST",
-    "no_plot": "No synopsis available."
+    "no_plot": "No synopsis available.",
+    "continue_from": "CONTINUE WHERE YOU LEFT OFF.",
+    "continue_movie": "CONTINUE MOVIE.",
+    "remaining": "{m}M LEFT",
+    "from_start": "FROM START.",
+    "mark_watched": "MARK WATCHED.",
+    "watched": "WATCHED.",
+    "favorite": "FAVORITE.",
+    "saved": "SAVED.",
+    "main_cast": "MAIN CAST.",
+    "loading_cast": "LOADING CAST.",
+    "similar": "SIMILAR TITLES.",
+    "syncing": "[ SYNCING... ]",
+    "not_in_list": "TITLE NOT AVAILABLE IN YOUR LIST.",
+    "fav_added": "ADDED TO FAVORITES.",
+    "fav_removed": "REMOVED FROM FAVORITES."
   },
   "series": {
     "title": "SERIES.",
@@ -120,7 +139,27 @@
     "no_epg": "NO GUIDE AVAILABLE",
     "no_epg_desc": "The channel does not have EPG guide data on the server.",
     "channel_epg": "CHANNEL TV GUIDE",
-    "search_channels": "SEARCH CHANNELS..."
+    "search_channels": "SEARCH CHANNELS...",
+    "next_episode": "NEXT EPISODE.",
+    "next_in": "IN {s}S",
+    "play_now": "PLAY NOW.",
+    "prev_episode": "PREVIOUS EPISODE.",
+    "fit_contain": "FIT.",
+    "fit_cover": "FILL.",
+    "fit_fill": "STRETCH.",
+    "volume": "VOLUME {v}%",
+    "back": "BACK.",
+    "watched_on": "MARKED AS WATCHED.",
+    "watched_off": "UNMARKED AS WATCHED.",
+    "stream_error_desc": "This content could not be played. Check your connection or try again.",
+    "exit_confirm_title": "STOP PLAYBACK.",
+    "exit_confirm_desc": "Do you really want to leave playback?",
+    "exit_confirm_no": "KEEP WATCHING.",
+    "exit_confirm_yes": "YES, EXIT.",
+    "tune": "TUNE IN.",
+    "on_air_now": "ON AIR NOW",
+    "elapsed": "{p}% ELAPSED",
+    "remaining_min": "{m} MIN LEFT"
   },
   "settings": {
     "title": "SETTINGS.",
@@ -219,5 +258,23 @@
     "genre_all": "ALL",
     "clear": "CLEAR FILTERS.",
     "apply": "APPLY."
+  },
+  "actor": {
+    "title": "ACTOR.",
+    "born": "BORN",
+    "birthplace": "PLACE",
+    "no_bio": "No biography available.",
+    "filmography": "FILMOGRAPHY.",
+    "in_your_list": "IN YOUR LIST"
+  },
+  "loader": {
+    "default": "LOADING.",
+    "movies": "LOADING MOVIES.",
+    "series": "LOADING SERIES.",
+    "channels": "LOADING CHANNELS.",
+    "movie": "LOADING MOVIE.",
+    "show": "LOADING SERIES.",
+    "actor": "LOADING ACTOR.",
+    "categories": "CATEGORIES."
   }
 }

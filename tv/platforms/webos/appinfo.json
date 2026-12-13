@@ -1,0 +1,12 @@
+{
+  "id": "com.satodu.pandaiptv",
+  "version": "1.0.5",
+  "vendor": "Panda",
+  "type": "web",
+  "main": "index.html",
+  "title": "Panda IPTV",
+  "icon": "icon.png",
+  "largeIcon": "largeIcon.png",
+  "bgColor": "#0D1216",
+  "resolution": "1920x1080"
+}

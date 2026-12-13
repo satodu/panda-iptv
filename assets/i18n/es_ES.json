@@ -1,6 +1,8 @@
 {
   "app_name": "PANDA IPTV.",
   "common": {
+    "native_input_confirm": "CONFIRMAR",
+    "native_input_cancel": "CANCELAR",
     "retry": "REINTENTAR.",
     "cancel": "CANCELAR.",
     "all": "TODOS",
@@ -12,6 +14,8 @@
     "clear_search_filters": "LIMPIAR BÚSQUEDA Y FILTROS."
   },
   "auth": {
+    "native_keyboard_on": "¿TECLADO BLOQUEADO? MODO NATIVO.",
+    "native_keyboard_off": "VOLVER AL TECLADO ESTÁNDAR.",
     "title": "ACCESO RESTRINGIDO.",
     "server": "SERVIDOR",
     "username": "USUARIO",
@@ -71,7 +75,22 @@
     "watch_now": "REPRODUCIR AHORA.",
     "director": "DIRECTOR",
     "cast": "ELENCO",
-    "no_plot": "Sin sinopsis disponible."
+    "no_plot": "Sin sinopsis disponible.",
+    "continue_from": "CONTINUAR DONDE LO DEJASTE.",
+    "continue_movie": "CONTINUAR PELÍCULA.",
+    "remaining": "{m}M RESTANTES",
+    "from_start": "DESDE EL INICIO.",
+    "mark_watched": "MARCAR VISTO.",
+    "watched": "VISTO.",
+    "favorite": "FAVORITO.",
+    "saved": "GUARDADO.",
+    "main_cast": "REPARTO PRINCIPAL.",
+    "loading_cast": "CARGANDO REPARTO.",
+    "similar": "TÍTULOS SIMILARES.",
+    "syncing": "[ SINCRONIZANDO... ]",
+    "not_in_list": "TÍTULO NO DISPONIBLE EN TU LISTA.",
+    "fav_added": "AÑADIDO A FAVORITOS.",
+    "fav_removed": "ELIMINADO DE FAVORITOS."
   },
   "series": {
     "title": "SERIES.",
@@ -120,7 +139,27 @@
     "no_epg": "PROGRAMACIÓN NO DISPONIBLE",
     "no_epg_desc": "El canal no tiene guía EPG registrada en el servidor.",
     "channel_epg": "PROGRAMACIÓN DEL CANAL",
-    "search_channels": "BUSCAR CANALES..."
+    "search_channels": "BUSCAR CANALES...",
+    "next_episode": "PRÓXIMO EPISODIO.",
+    "next_in": "EN {s}S",
+    "play_now": "VER AHORA.",
+    "prev_episode": "EPISODIO ANTERIOR.",
+    "fit_contain": "AJUSTAR.",
+    "fit_cover": "RELLENAR.",
+    "fit_fill": "ESTIRAR.",
+    "volume": "VOLUMEN {v}%",
+    "back": "VOLVER.",
+    "watched_on": "MARCADO COMO VISTO.",
+    "watched_off": "DESMARCADO COMO VISTO.",
+    "stream_error_desc": "No fue posible reproducir este contenido. Verifica la conexión o inténtalo de nuevo.",
+    "exit_confirm_title": "DETENER REPRODUCCIÓN.",
+    "exit_confirm_desc": "¿Deseas salir de la reproducción?",
+    "exit_confirm_no": "SEGUIR VIENDO.",
+    "exit_confirm_yes": "SÍ, SALIR.",
+    "tune": "SINTONIZAR.",
+    "on_air_now": "AL AIRE AHORA",
+    "elapsed": "{p}% TRANSCURRIDO",
+    "remaining_min": "QUEDAN {m} MIN"
   },
   "settings": {
     "title": "CONFIGURACIÓN.",
@@ -219,5 +258,23 @@
     "genre_all": "TODOS",
     "clear": "LIMPIAR FILTROS.",
     "apply": "APLICAR."
+  },
+  "actor": {
+    "title": "ACTOR.",
+    "born": "NACIMIENTO",
+    "birthplace": "LUGAR",
+    "no_bio": "Sin biografía disponible.",
+    "filmography": "FILMOGRAFÍA.",
+    "in_your_list": "EN TU LISTA"
+  },
+  "loader": {
+    "default": "CARGANDO.",
+    "movies": "CARGANDO PELÍCULAS.",
+    "series": "CARGANDO SERIES.",
+    "channels": "CARGANDO CANALES.",
+    "movie": "CARGANDO PELÍCULA.",
+    "show": "CARGANDO SERIE.",
+    "actor": "CARGANDO ACTOR.",
+    "categories": "CATEGORÍAS."
   }
 }

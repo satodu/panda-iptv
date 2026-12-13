@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:provider/provider.dart';
 import '../../../core/localization/app_localizations.dart';
+import '../../../core/services/native_keyboard.dart';
 import '../../../core/services/update_service.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_typography.dart';
@@ -195,6 +196,20 @@ class _LoginScreenState extends State<LoginScreen> {
     required TextInputType keyboardType,
     VoidCallback? onConfirmed,
   }) async {
+    if (NativeKeyboard.enabled.value) {
+      final value = await NativeKeyboard.prompt(
+        title: title.trim().toUpperCase(),
+        hint: hintText,
+        value: controller.text,
+        keyboardType: keyboardType,
+        isPassword: isPassword,
+        confirmLabel: context.tr('common.native_input_confirm'),
+        cancelLabel: context.tr('common.native_input_cancel'),
+      );
+      if (value != null) _applyInput(controller, value, onConfirmed);
+      return;
+    }
+
     final modalTextController = TextEditingController(text: controller.text);
     modalTextController.selection = TextSelection.fromPosition(
       TextPosition(offset: modalTextController.text.length),
@@ -355,17 +370,19 @@ class _LoginScreenState extends State<LoginScreen> {
       },
     );
 
-    if (confirmed == true && mounted) {
-      setState(() {
-        controller.text = modalTextController.text.trim();
-      });
-      context.read<AuthProvider>().clearError();
-      WidgetsBinding.instance.addPostFrameCallback((_) {
-        if (mounted) {
-          onConfirmed?.call();
-        }
-      });
+    if (confirmed == true) {
+      _applyInput(controller, modalTextController.text, onConfirmed);
     }
+  }
+
+  void _applyInput(TextEditingController controller, String value,
+      VoidCallback? onConfirmed) {
+    if (!mounted) return;
+    setState(() => controller.text = value.trim());
+    context.read<AuthProvider>().clearError();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) onConfirmed?.call();
+    });
   }
 
   @override
@@ -617,6 +634,27 @@ class _LoginScreenState extends State<LoginScreen> {
             hasGlow: false,
             onPressed: _submit,
           ),
+
+          // 6. Alternativa de digitação (só Android)
+          if (NativeKeyboard.isSupported) ...[
+            const SizedBox(height: 10),
+            ValueListenableBuilder<bool>(
+              valueListenable: NativeKeyboard.enabled,
+              builder: (context, native, _) => BrutalistButton(
+                label: context.tr(native
+                    ? 'auth.native_keyboard_off'
+                    : 'auth.native_keyboard_on'),
+                icon: Icons.keyboard_outlined,
+                isSecondary: true,
+                hasGlow: false,
+                height: 38,
+                fontSize: 10,
+                padding: const EdgeInsets.symmetric(horizontal: 10),
+                autoScrollOnFocus: true,
+                onPressed: () => NativeKeyboard.setEnabled(!native),
+              ),
+            ),
+          ],
         ],
       ),
     );

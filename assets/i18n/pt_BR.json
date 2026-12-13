@@ -1,6 +1,8 @@
 {
   "app_name": "PANDA IPTV.",
   "common": {
+    "native_input_confirm": "CONFIRMAR",
+    "native_input_cancel": "CANCELAR",
     "retry": "TENTAR NOVAMENTE.",
     "cancel": "CANCELAR.",
     "all": "TODOS",
@@ -12,6 +14,8 @@
     "clear_search_filters": "LIMPAR BUSCA E FILTROS."
   },
   "auth": {
+    "native_keyboard_on": "TECLADO TRAVOU? USAR MODO NATIVO.",
+    "native_keyboard_off": "VOLTAR AO TECLADO PADRÃO.",
     "title": "ACESSO RESTRITO.",
     "server": "SERVIDOR",
     "username": "USUÁRIO",
@@ -71,7 +75,22 @@
     "watch_now": "ASSISTIR AGORA.",
     "director": "DIRETOR",
     "cast": "ELENCO",
-    "no_plot": "Sem sinopse disponível."
+    "no_plot": "Sem sinopse disponível.",
+    "continue_from": "CONTINUAR DE ONDE PAROU.",
+    "continue_movie": "CONTINUAR FILME.",
+    "remaining": "{m}M RESTANTES",
+    "from_start": "DO INÍCIO.",
+    "mark_watched": "MARCAR VISTO.",
+    "watched": "VISTO.",
+    "favorite": "FAVORITAR.",
+    "saved": "SALVO.",
+    "main_cast": "ELENCO PRINCIPAL.",
+    "loading_cast": "CARREGANDO ELENCO.",
+    "similar": "TÍTULOS SEMELHANTES.",
+    "syncing": "[ SINCRONIZANDO... ]",
+    "not_in_list": "TÍTULO NÃO DISPONÍVEL NA SUA LISTA.",
+    "fav_added": "ADICIONADO AOS FAVORITOS.",
+    "fav_removed": "REMOVIDO DOS FAVORITOS."
   },
   "series": {
     "title": "SÉRIES.",
@@ -124,7 +143,23 @@
     "exit_confirm_title": "ENCERRAR REPRODUÇÃO.",
     "exit_confirm_desc": "Deseja realmente sair da reprodução?",
     "exit_confirm_no": "CONTINUAR ASSISTINDO.",
-    "exit_confirm_yes": "SIM, SAIR."
+    "exit_confirm_yes": "SIM, SAIR.",
+    "next_episode": "PRÓXIMO EPISÓDIO.",
+    "next_in": "EM {s}S",
+    "play_now": "ASSISTIR AGORA.",
+    "prev_episode": "EPISÓDIO ANTERIOR.",
+    "fit_contain": "AJUSTAR.",
+    "fit_cover": "PREENCHER.",
+    "fit_fill": "ESTICAR.",
+    "volume": "VOLUME {v}%",
+    "back": "VOLTAR.",
+    "watched_on": "MARCADO COMO VISTO.",
+    "watched_off": "DESMARCADO COMO VISTO.",
+    "stream_error_desc": "Não foi possível reproduzir este conteúdo. Verifique a conexão ou tente novamente.",
+    "tune": "SINTONIZAR.",
+    "on_air_now": "NO AR AGORA",
+    "elapsed": "{p}% DECORRIDO",
+    "remaining_min": "RESTAM {m} MIN"
   },
   "settings": {
     "title": "CONFIGURAÇÕES.",
@@ -223,5 +258,23 @@
     "genre_all": "TODOS",
     "clear": "LIMPAR FILTROS.",
     "apply": "APLICAR."
+  },
+  "actor": {
+    "title": "ATOR.",
+    "born": "NASCIMENTO",
+    "birthplace": "LOCAL",
+    "no_bio": "Sem biografia disponível.",
+    "filmography": "FILMOGRAFIA.",
+    "in_your_list": "NA SUA LISTA"
+  },
+  "loader": {
+    "default": "CARREGANDO.",
+    "movies": "CARREGANDO FILMES.",
+    "series": "CARREGANDO SÉRIES.",
+    "channels": "CARREGANDO CANAIS.",
+    "movie": "CARREGANDO FILME.",
+    "show": "CARREGANDO SÉRIE.",
+    "actor": "CARREGANDO ATOR.",
+    "categories": "CATEGORIAS."
   }
 }

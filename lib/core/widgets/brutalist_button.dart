@@ -50,7 +50,7 @@ class _BrutalistButtonState extends State<BrutalistButton> {
 
     final bgColor = widget.isSecondary
         ? (active ? AppColors.surfaceHover : AppColors.surfaceCard)
-        : (active ? const Color(0xFF1E8DFF) : AppColors.accentPrimary);
+        : (active ? AppColors.accentPrimaryHi : AppColors.accentPrimary);
 
     final fgColor = widget.isSecondary
         ? (_isFocused ? AppColors.accentCyan : AppColors.textPrimary)

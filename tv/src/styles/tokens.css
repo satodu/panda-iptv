@@ -1,0 +1,33 @@
+/* GERADO por scripts/gen_tokens.mjs a partir de design/tokens.json. NAO EDITE. */
+:root {
+  --canvas: #0d1216;
+  --canvas-rgb: 13, 18, 22; /* uso: rgba(var(--canvas-rgb), 0.5) — color-mix nao existe em TVs antigas */
+  --surface-card: #141a1f;
+  --surface-card-rgb: 20, 26, 31; /* uso: rgba(var(--surface-card-rgb), 0.5) — color-mix nao existe em TVs antigas */
+  --surface-hover: #1c242c;
+  --surface-hover-rgb: 28, 36, 44; /* uso: rgba(var(--surface-hover-rgb), 0.5) — color-mix nao existe em TVs antigas */
+  --surface-dialog: #11161b;
+  --surface-dialog-rgb: 17, 22, 27; /* uso: rgba(var(--surface-dialog-rgb), 0.5) — color-mix nao existe em TVs antigas */
+  --accent-primary: #0a84ff;
+  --accent-primary-rgb: 10, 132, 255; /* uso: rgba(var(--accent-primary-rgb), 0.5) — color-mix nao existe em TVs antigas */
+  --accent-primary-hi: #1e8dff;
+  --accent-primary-hi-rgb: 30, 141, 255; /* uso: rgba(var(--accent-primary-hi-rgb), 0.5) — color-mix nao existe em TVs antigas */
+  --accent-cyan: #00d2ff;
+  --accent-cyan-rgb: 0, 210, 255; /* uso: rgba(var(--accent-cyan-rgb), 0.5) — color-mix nao existe em TVs antigas */
+  --accent-glow: rgba(10, 132, 255, 0.2);
+  --accent-glow-rgb: 10, 132, 255; /* uso: rgba(var(--accent-glow-rgb), 0.5) — color-mix nao existe em TVs antigas */
+  --text-primary: #dedfd7;
+  --text-primary-rgb: 222, 223, 215; /* uso: rgba(var(--text-primary-rgb), 0.5) — color-mix nao existe em TVs antigas */
+  --text-muted: #7e8790;
+  --text-muted-rgb: 126, 135, 144; /* uso: rgba(var(--text-muted-rgb), 0.5) — color-mix nao existe em TVs antigas */
+  --text-disabled: #3a444c;
+  --text-disabled-rgb: 58, 68, 76; /* uso: rgba(var(--text-disabled-rgb), 0.5) — color-mix nao existe em TVs antigas */
+  --border-hairline: rgba(222, 223, 215, 0.08);
+  --border-hairline-rgb: 222, 223, 215; /* uso: rgba(var(--border-hairline-rgb), 0.5) — color-mix nao existe em TVs antigas */
+  --border-active: rgba(10, 132, 255, 0.4);
+  --border-active-rgb: 10, 132, 255; /* uso: rgba(var(--border-active-rgb), 0.5) — color-mix nao existe em TVs antigas */
+  --status-live: #00e5ff;
+  --status-live-rgb: 0, 229, 255; /* uso: rgba(var(--status-live-rgb), 0.5) — color-mix nao existe em TVs antigas */
+  --status-error: #ff453a;
+  --status-error-rgb: 255, 69, 58; /* uso: rgba(var(--status-error-rgb), 0.5) — color-mix nao existe em TVs antigas */
+}

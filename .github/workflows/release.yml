@@ -150,9 +150,35 @@ jobs:
           path: dist/*
           retention-days: 1
 
+  build-tv:
+    name: Build TV (webOS IPK)
+    runs-on: ubuntu-22.04
+    environment: BUILD
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Package webOS
+        run: bash scripts/package_tv.sh webos
+        env:
+          VITE_TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}
+
+      - name: Upload TV artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: artifacts-tv
+          path: dist/*.ipk
+          retention-days: 1
+
   publish-release:
     name: Publish Release Artifacts to GitHub
-    needs: [build-linux-android, build-windows]
+    needs: [build-linux-android, build-windows, build-tv]
     runs-on: ubuntu-22.04
     steps:
       - name: Checkout repository
@@ -181,5 +207,6 @@ jobs:
             dist/panda-iptv*-linux-x64.tar.gz
             dist/panda-iptv*-windows-x64.zip
             dist/Panda-IPTV*-windows-x64.zip
+            dist/*.ipk
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

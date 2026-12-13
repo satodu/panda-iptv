@@ -2,6 +2,7 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
+import '../../../core/widgets/native_input_field.dart';
 import '../../../core/localization/app_localizations.dart';
 import '../../../core/storage/full_watch_history_service.dart';
 import '../../../core/storage/watch_history_item.dart';
@@ -294,38 +295,44 @@ class _WatchHistoryScreenState extends State<WatchHistoryScreen> {
             Expanded(
               child: SizedBox(
                 height: 40,
-                child: TextField(
+                child: NativeInputField(
                   controller: _searchController,
+                  hint: 'BUSCAR NO HISTÓRICO...',
                   autofocus: true,
                   onChanged: (val) => setState(() => _searchQuery = val),
-                  style: AppTypography.body(fontSize: 13),
-                  decoration: InputDecoration(
-                    hintText: 'BUSCAR NO HISTÓRICO...',
-                    hintStyle: AppTypography.mono(fontSize: 11, color: AppColors.textDisabled),
-                    prefixIcon: const Icon(Icons.search_rounded, size: 18, color: AppColors.accentPrimary),
-                    suffixIcon: _searchController.text.isNotEmpty
-                        ? IconButton(
-                            icon: const Icon(Icons.clear_rounded, size: 16, color: AppColors.textMuted),
-                            onPressed: () {
-                              _searchController.clear();
-                              setState(() => _searchQuery = '');
-                            },
-                          )
-                        : null,
-                    contentPadding: const EdgeInsets.symmetric(vertical: 0, horizontal: 12),
-                    filled: true,
-                    fillColor: AppColors.surfaceHover,
-                    border: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(8),
-                      borderSide: const BorderSide(color: AppColors.borderHairline),
-                    ),
-                    enabledBorder: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(8),
-                      borderSide: const BorderSide(color: AppColors.borderHairline),
-                    ),
-                    focusedBorder: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(8),
-                      borderSide: const BorderSide(color: AppColors.accentPrimary),
+                  builder: (focusNode) => TextField(
+                    controller: _searchController,
+                    autofocus: true,
+                    onChanged: (val) => setState(() => _searchQuery = val),
+                    style: AppTypography.body(fontSize: 13),
+                    decoration: InputDecoration(
+                      hintText: 'BUSCAR NO HISTÓRICO...',
+                      hintStyle: AppTypography.mono(fontSize: 11, color: AppColors.textDisabled),
+                      prefixIcon: const Icon(Icons.search_rounded, size: 18, color: AppColors.accentPrimary),
+                      suffixIcon: _searchController.text.isNotEmpty
+                          ? IconButton(
+                              icon: const Icon(Icons.clear_rounded, size: 16, color: AppColors.textMuted),
+                              onPressed: () {
+                                _searchController.clear();
+                                setState(() => _searchQuery = '');
+                              },
+                            )
+                          : null,
+                      contentPadding: const EdgeInsets.symmetric(vertical: 0, horizontal: 12),
+                      filled: true,
+                      fillColor: AppColors.surfaceHover,
+                      border: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(8),
+                        borderSide: const BorderSide(color: AppColors.borderHairline),
+                      ),
+                      enabledBorder: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(8),
+                        borderSide: const BorderSide(color: AppColors.borderHairline),
+                      ),
+                      focusedBorder: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(8),
+                        borderSide: const BorderSide(color: AppColors.accentPrimary),
+                      ),
                     ),
                   ),
                 ),
@@ -371,37 +378,42 @@ class _WatchHistoryScreenState extends State<WatchHistoryScreen> {
             SizedBox(
               width: 240,
               height: 38,
-              child: TextField(
+              child: NativeInputField(
                 controller: _searchController,
+                hint: 'BUSCAR NO HISTÓRICO...',
                 onChanged: (val) => setState(() => _searchQuery = val),
-                style: AppTypography.body(fontSize: 13),
-                decoration: InputDecoration(
-                  hintText: 'BUSCAR NO HISTÓRICO...',
-                  hintStyle: AppTypography.mono(fontSize: 11, color: AppColors.textDisabled),
-                  prefixIcon: const Icon(Icons.search_rounded, size: 18, color: AppColors.accentPrimary),
-                  suffixIcon: _searchController.text.isNotEmpty
-                      ? IconButton(
-                          icon: const Icon(Icons.clear_rounded, size: 16, color: AppColors.textMuted),
-                          onPressed: () {
-                            _searchController.clear();
-                            setState(() => _searchQuery = '');
-                          },
-                        )
-                      : null,
-                  contentPadding: const EdgeInsets.symmetric(vertical: 0, horizontal: 12),
-                  filled: true,
-                  fillColor: AppColors.surfaceHover,
-                  border: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(8),
-                    borderSide: const BorderSide(color: AppColors.borderHairline),
-                  ),
-                  enabledBorder: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(8),
-                    borderSide: const BorderSide(color: AppColors.borderHairline),
-                  ),
-                  focusedBorder: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(8),
-                    borderSide: const BorderSide(color: AppColors.accentPrimary),
+                builder: (focusNode) => TextField(
+                  controller: _searchController,
+                  onChanged: (val) => setState(() => _searchQuery = val),
+                  style: AppTypography.body(fontSize: 13),
+                  decoration: InputDecoration(
+                    hintText: 'BUSCAR NO HISTÓRICO...',
+                    hintStyle: AppTypography.mono(fontSize: 11, color: AppColors.textDisabled),
+                    prefixIcon: const Icon(Icons.search_rounded, size: 18, color: AppColors.accentPrimary),
+                    suffixIcon: _searchController.text.isNotEmpty
+                        ? IconButton(
+                            icon: const Icon(Icons.clear_rounded, size: 16, color: AppColors.textMuted),
+                            onPressed: () {
+                              _searchController.clear();
+                              setState(() => _searchQuery = '');
+                            },
+                          )
+                        : null,
+                    contentPadding: const EdgeInsets.symmetric(vertical: 0, horizontal: 12),
+                    filled: true,
+                    fillColor: AppColors.surfaceHover,
+                    border: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(8),
+                      borderSide: const BorderSide(color: AppColors.borderHairline),
+                    ),
+                    enabledBorder: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(8),
+                      borderSide: const BorderSide(color: AppColors.borderHairline),
+                    ),
+                    focusedBorder: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(8),
+                      borderSide: const BorderSide(color: AppColors.accentPrimary),
+                    ),
                   ),
                 ),
               ),

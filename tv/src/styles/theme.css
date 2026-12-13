@@ -1,0 +1,32 @@
+/* Base visual. Tokens de cor: styles/tokens.css (GERADO de design/tokens.json).
+   REGRA: medidas em px == dp do Flutter. O #app recebe `zoom` (ver core/scale.ts) para
+   que 14px aqui = 14dp la, o que permite copiar numeros do codigo Dart direto. */
+@import './tokens.css';
+
+:root {
+  --font-display: 'Space Grotesk', Arial, sans-serif; /* AppTypography.displayLarge/sectionTitle/titleMedium */
+  --font-body: Inter, Arial, sans-serif;              /* AppTypography.body */
+  --font-mono: 'JetBrains Mono', 'Courier New', monospace; /* AppTypography.mono/button */
+  --font-jp: 'Noto Sans JP', 'Noto Sans CJK JP', 'Yu Gothic', sans-serif; /* orientalAccent */
+  --ease: cubic-bezier(0.215, 0.61, 0.355, 1); /* Curves.easeOutCubic */
+}
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+html, body { width: 100%; height: 100%; overflow: hidden; background: var(--canvas); }
+body { color: var(--text-primary); font-family: var(--font-body); font-size: 14px; }
+#app { transform-origin: 0 0; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; text-align: inherit; }
+button:focus, input:focus { outline: none; }
+::-webkit-scrollbar { display: none; }
+
+/* AppTypography */
+.t-display { font: 800 28px/1.2 var(--font-display); letter-spacing: -0.5px; }
+.t-section { font: 700 18px/1.2 var(--font-display); letter-spacing: -0.2px; }
+.t-title   { font: 600 14px/1.2 var(--font-display); }
+.t-body    { font: 400 14px/1.4 var(--font-body); }
+.t-mono    { font: 500 12px/1.2 var(--font-mono); letter-spacing: 0.2px; color: var(--text-muted); }
+.t-jp      { font: 400 11px/1.2 var(--font-jp); letter-spacing: 1.5px; color: rgba(126, 135, 144, 0.4); }
+.muted { color: var(--text-muted); }
+.disabled { color: var(--text-disabled); }
+
+@keyframes entrance { from { opacity: 0; transform: translateY(8%); } to { opacity: 1; transform: none; } }
+@keyframes pulse { from { opacity: 0.35; } to { opacity: 1; } }

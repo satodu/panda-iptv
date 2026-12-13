@@ -140,3 +140,12 @@ $RECYCLE.BIN/
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
+
+# TV web app (Samsung Tizen / LG webOS)
+tv/node_modules/
+tv/dist/
+*.ipk
+*.wgt
+
+# Notas locais de sessao (nao versionar)
+resumos/

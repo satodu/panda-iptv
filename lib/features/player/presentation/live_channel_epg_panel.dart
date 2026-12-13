@@ -2,6 +2,7 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
+import '../../../core/widgets/native_input_field.dart';
 import '../../../core/localization/app_localizations.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_typography.dart';
@@ -423,40 +424,46 @@ class _LiveChannelEpgPanelState extends State<LiveChannelEpgPanel> {
               color: AppColors.surfaceCard,
               border: Border(bottom: BorderSide(color: AppColors.borderHairline)),
             ),
-            child: TextField(
+            child: NativeInputField(
               controller: _searchController,
+              hint: context.tr('player.search_channels'),
               focusNode: _searchFocusNode,
               onChanged: (_) => setState(() {}),
-              style: AppTypography.mono(fontSize: 12, color: AppColors.textPrimary),
-              decoration: InputDecoration(
-                isDense: true,
-                hintText: context.tr('player.search_channels'),
-                hintStyle: AppTypography.mono(fontSize: 11, color: AppColors.textMuted),
-                prefixIcon: const Icon(Icons.search_rounded, size: 16, color: AppColors.textMuted),
-                prefixIconConstraints: const BoxConstraints(minWidth: 28, minHeight: 28),
-                suffixIcon: _searchController.text.isNotEmpty
-                    ? IconButton(
-                        icon: const Icon(Icons.clear_rounded, size: 14, color: AppColors.textMuted),
-                        onPressed: () {
-                          _searchController.clear();
-                          setState(() {});
-                        },
-                      )
-                    : null,
-                filled: true,
-                fillColor: AppColors.canvas,
-                contentPadding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
-                border: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(8),
-                  borderSide: const BorderSide(color: AppColors.borderHairline),
-                ),
-                enabledBorder: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(8),
-                  borderSide: const BorderSide(color: AppColors.borderHairline),
-                ),
-                focusedBorder: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(8),
-                  borderSide: const BorderSide(color: AppColors.accentPrimary),
+              builder: (focusNode) => TextField(
+                controller: _searchController,
+                focusNode: focusNode,
+                onChanged: (_) => setState(() {}),
+                style: AppTypography.mono(fontSize: 12, color: AppColors.textPrimary),
+                decoration: InputDecoration(
+                  isDense: true,
+                  hintText: context.tr('player.search_channels'),
+                  hintStyle: AppTypography.mono(fontSize: 11, color: AppColors.textMuted),
+                  prefixIcon: const Icon(Icons.search_rounded, size: 16, color: AppColors.textMuted),
+                  prefixIconConstraints: const BoxConstraints(minWidth: 28, minHeight: 28),
+                  suffixIcon: _searchController.text.isNotEmpty
+                      ? IconButton(
+                          icon: const Icon(Icons.clear_rounded, size: 14, color: AppColors.textMuted),
+                          onPressed: () {
+                            _searchController.clear();
+                            setState(() {});
+                          },
+                        )
+                      : null,
+                  filled: true,
+                  fillColor: AppColors.canvas,
+                  contentPadding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+                  border: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(8),
+                    borderSide: const BorderSide(color: AppColors.borderHairline),
+                  ),
+                  enabledBorder: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(8),
+                    borderSide: const BorderSide(color: AppColors.borderHairline),
+                  ),
+                  focusedBorder: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(8),
+                    borderSide: const BorderSide(color: AppColors.accentPrimary),
+                  ),
                 ),
               ),
             ),

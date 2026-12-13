@@ -80,3 +80,20 @@ Quando você atuar neste repositório, você DEVE seguir estritamente estas dire
 - **Android:**
   - Build APK direta: `flutter build apk --release` (ou `--split-per-abi`).
   - Build Play Store: `flutter build appbundle --release`.
+
+---
+
+## 6. Versão TV (Samsung Tizen / LG webOS) em `tv/`
+
+App web Vue 3 + Vite + TS, no mesmo repositório. Veja [tv/README.md](tv/README.md). NUNCA nomeie a pasta de `web/` (reservada ao Flutter Web).
+
+### Quando atualizar o `tv/` junto com o Flutter (OBRIGATÓRIO)
+- **i18n:** ao mudar chaves em `assets/i18n/*.json`, o `tv/` já consome o mesmo arquivo. Confirme que nenhuma chave usada em `tv/src` foi renomeada/removida; rode `cd tv && npm run build`.
+- **Cores (fonte única):** edite SOMENTE `design/tokens.json` e rode `node scripts/gen_tokens.mjs`. Isso regenera `lib/core/theme/app_colors.dart` e `tv/src/styles/tokens.css`; nunca edite os gerados. `node scripts/gen_tokens.mjs --check` valida.
+- **Componentes:** cada widget compartilhado tem par 1:1 (`bento_card.dart` -> `tv/src/components/BentoCard.vue`, `brutalist_button.dart` -> `BrutalistButton.vue`, `hanko_badge.dart` -> `HankoBadge.vue`, etc.). Mudou o widget Dart (padding, raio, foco, animação)? Mude o componente Vue no mesmo commit. Medidas em px no `tv/` == dp do Flutter (o `#app` recebe `zoom` em TVs), então copie os números do Dart sem converter.
+- **Compatibilidade de TV antiga (Chromium 68+):** no `tv/` NÃO use `color-mix()`, `inset`, `aspect-ratio`, nem `gap` em flexbox (grid `grid-gap` pode). Cores com alpha: `rgba(var(--token-rgb), 0.5)`.
+- **API Xtream:** ao mudar `xtream_service.dart` / `live_service.dart` (URLs, tratamento de erro, normalização), porte a mudança para `tv/src/core/xtream.ts`.
+- **Nova feature de tela (VOD, séries, EPG...):** implemente também em `tv/src/features/` ou registre a pendência na seção "Paridade" do `tv/README.md`.
+- **Release:** a versão vem do `pubspec.yaml`; `scripts/package_tv.sh` injeta nos manifestos (`platforms/webos/appinfo.json`, `platforms/tizen/config.xml`). Atualize também o campo `version` de `tv/package.json` e os dois manifestos ao subir a versão.
+- **D-Pad:** todo elemento interativo no `tv/` usa `data-focusable` e as classes `.card`/`.btn`/`.input`. Não capture teclas globalmente fora de `src/core/spatialNav.ts`.
+- **Validação mínima antes de commit em `tv/`:** `cd tv && npm run build`.
