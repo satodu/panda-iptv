@@ -841,7 +841,7 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen>
   }
 
   void _onDoubleTapDown(TapDownDetails details) {
-    final width = MediaQuery.of(context).size.width;
+    final width = MediaQuery.sizeOf(context).width;
     final x = details.globalPosition.dx;
     if (x < width * 0.4) {
       _handleDoubleTapSeek(isForward: false);
@@ -978,6 +978,22 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen>
       // O FocusScope interno dos painéis assume 100% da navegação e D-pad.
       if (_showLiveEpgPanel || _showEpisodesPanel) {
         return KeyEventResult.ignored;
+      }
+
+      // Na abertura do vídeo os controles já aparecem, mas o foco ainda está na raiz:
+      // a primeira tecla de navegação leva o foco para o Play.
+      if (_showControls &&
+          _rootFocusNode.hasPrimaryFocus &&
+          (key == LogicalKeyboardKey.arrowUp ||
+              key == LogicalKeyboardKey.arrowDown ||
+              key == LogicalKeyboardKey.arrowLeft ||
+              key == LogicalKeyboardKey.arrowRight ||
+              key == LogicalKeyboardKey.select ||
+              key == LogicalKeyboardKey.enter ||
+              key == LogicalKeyboardKey.numpadEnter ||
+              key == LogicalKeyboardKey.gameButtonA)) {
+        _revealControls();
+        return KeyEventResult.handled;
       }
 
       if (key == LogicalKeyboardKey.keyG || key == LogicalKeyboardKey.keyC) {
@@ -1332,7 +1348,7 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen>
         ? _currentTitle.toUpperCase()
         : '${_currentTitle.toUpperCase()}.';
 
-    final isNarrow = MediaQuery.of(context).size.width < 600;
+    final isNarrow = MediaQuery.sizeOf(context).width < 600;
 
     return PopScope(
       canPop: !_showEpisodesPanel && !_showLiveEpgPanel,
@@ -2503,7 +2519,7 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen>
           child: SlideTransition(
             position: _episodesSlideAnimation,
             child: Container(
-              width: isNarrow ? MediaQuery.of(context).size.width * 0.88 : 380,
+              width: isNarrow ? MediaQuery.sizeOf(context).width * 0.88 : 380,
               height: double.infinity,
               decoration: BoxDecoration(
                 color: AppColors.canvas,

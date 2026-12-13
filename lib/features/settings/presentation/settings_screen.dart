@@ -61,7 +61,7 @@ class SettingsScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final isNarrow = MediaQuery.of(context).size.width < 600;
+    final isNarrow = MediaQuery.sizeOf(context).width < 600;
     final auth = context.watch<AuthProvider>();
     final user = auth.currentAccount?.userInfo;
     final server = auth.currentAccount?.serverInfo;

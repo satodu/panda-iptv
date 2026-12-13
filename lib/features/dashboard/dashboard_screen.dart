@@ -205,8 +205,8 @@ class _DashboardScreenState extends State<DashboardScreen> {
     final auth = context.watch<AuthProvider>();
     final user = auth.currentAccount?.userInfo;
     final server = auth.currentAccount?.serverInfo;
-    final isLandscape = MediaQuery.of(context).orientation == Orientation.landscape;
-    final isNarrow = MediaQuery.of(context).size.width < 600;
+    final isLandscape = MediaQuery.orientationOf(context) == Orientation.landscape;
+    final isNarrow = MediaQuery.sizeOf(context).width < 600;
 
     return Shortcuts(
       shortcuts: <ShortcutActivator, Intent>{
@@ -225,6 +225,8 @@ class _DashboardScreenState extends State<DashboardScreen> {
           _showExitConfirmationDialog();
         },
         child: Scaffold(
+          // O teclado das buscas abre por cima: não precisa refazer o layout do hub atrás
+          resizeToAvoidBottomInset: false,
       backgroundColor: AppColors.canvas,
       body: SafeArea(
         child: Column(

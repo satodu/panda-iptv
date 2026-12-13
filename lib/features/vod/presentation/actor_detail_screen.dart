@@ -110,8 +110,8 @@ class _ActorDetailScreenState extends State<ActorDetailScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final isNarrow = MediaQuery.of(context).size.width < 600;
-    final isLandscape = MediaQuery.of(context).orientation == Orientation.landscape;
+    final isNarrow = MediaQuery.sizeOf(context).width < 600;
+    final isLandscape = MediaQuery.orientationOf(context) == Orientation.landscape;
 
     final name = _detail?.name ?? widget.actorName;
     final photo = _detail?.profileUrl ?? widget.actorPhoto;

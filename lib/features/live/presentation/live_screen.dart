@@ -35,6 +35,7 @@ class _LiveScreenState extends State<LiveScreen> {
   final TextEditingController _searchController = TextEditingController();
   Timer? _debounceTimer;
   bool _isSearchExpanded = false;
+  bool _hadSearchText = false;
 
   @override
   void initState() {
@@ -53,6 +54,7 @@ class _LiveScreenState extends State<LiveScreen> {
   }
 
   void _performSearch(String val, LiveProvider live) {
+    _hadSearchText = val.isNotEmpty;
     _debounceTimer?.cancel();
     live.setSearchQuery(val.trim());
     setState(() {});
@@ -63,10 +65,14 @@ class _LiveScreenState extends State<LiveScreen> {
     if (val.trim().isEmpty && live.searchQuery.isNotEmpty) {
       live.setSearchQuery('');
     }
-    setState(() {});
+    // Só o botão de limpar depende do texto: evita redesenhar a grade a cada letra
+    if (val.isNotEmpty != _hadSearchText) {
+      setState(() => _hadSearchText = val.isNotEmpty);
+    }
   }
 
   void _clearSearch(LiveProvider live) {
+    _hadSearchText = false;
     _debounceTimer?.cancel();
     _searchController.clear();
     live.setSearchQuery('');
@@ -84,7 +90,7 @@ class _LiveScreenState extends State<LiveScreen> {
   Widget build(BuildContext context) {
     final live = context.watch<LiveProvider>();
     final account = context.watch<AuthProvider>().currentAccount;
-    final isNarrow = MediaQuery.of(context).size.width < 600;
+    final isNarrow = MediaQuery.sizeOf(context).width < 600;
 
     return PopScope(
       canPop: true,

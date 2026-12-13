@@ -1,4 +1,8 @@
 {
+  "nav": {
+    "home": "INICIO.",
+    "favorites": "FAVORITOS."
+  },
   "app_name": "PANDA IPTV.",
   "common": {
     "native_input_confirm": "CONFIRMAR",

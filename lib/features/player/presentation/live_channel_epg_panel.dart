@@ -140,7 +140,7 @@ class _LiveChannelEpgPanelState extends State<LiveChannelEpgPanel> {
   @override
   Widget build(BuildContext context) {
     final live = context.watch<LiveProvider>();
-    final isDesktopOrTv = MediaQuery.of(context).size.width >= 820;
+    final isDesktopOrTv = MediaQuery.sizeOf(context).width >= 820;
 
     return FocusScope(
       autofocus: true,

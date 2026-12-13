@@ -73,7 +73,7 @@ class _IntroScreenState extends State<_IntroScreen> {
     super.didChangeDependencies();
     if (_started) return;
     _started = true;
-    final size = MediaQuery.of(context).size;
+    final size = MediaQuery.sizeOf(context);
     final file = size.width >= size.height ? 'intro_horizontal.mp4' : 'intro_vertical.mp4';
     _subs.add(_player.stream.completed.listen((c) {
       if (c) _finish();

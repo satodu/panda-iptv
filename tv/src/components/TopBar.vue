@@ -12,9 +12,8 @@ function logout() { clearSession(); router.replace('/login'); }
 </script>
 <template>
   <header class="topbar">
-    <img src="/logo.png" width="24" height="24" class="logo" alt="" />
-    <span class="t-title">PANDA IPTV.</span>
-    <TechCrosses :count="3" :opacity="0.2" style="margin-left: 16px" />
+    <!-- Logo e nome ficam no menu lateral -->
+    <TechCrosses :count="3" :opacity="0.2" />
     <span class="sp" />
     <HankoBadge v-if="account" :text="account.username" style="margin-right: 8px" />
     <TopBarIconButton :icon="mdiHistory" :title="t('history.tooltip')" @press="router.push('/history')" />
@@ -24,6 +23,5 @@ function logout() { clearSession(); router.replace('/login'); }
 </template>
 <style scoped>
 .topbar { display: flex; align-items: center; padding: 14px 24px; background: var(--surface-card); border-bottom: 1px solid var(--border-hairline); }
-.logo { border-radius: 6px; margin-right: 8px; object-fit: cover; }
 .sp { flex: 1; }
 </style>

@@ -179,7 +179,7 @@ class _WatchHistoryScreenState extends State<WatchHistoryScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final width = MediaQuery.of(context).size.width;
+    final width = MediaQuery.sizeOf(context).width;
     final isNarrow = width < 720;
 
     return Scaffold(

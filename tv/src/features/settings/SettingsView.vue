@@ -1,5 +1,5 @@
 <script setup lang="ts">
-// settings_screen.dart: servidor, idioma, sobre, doacao (coluna centralizada de 820dp)
+// settings_screen.dart: servidor, idioma, sobre (coluna centralizada de 820dp)
 import { onMounted } from 'vue';
 import { useRouter } from 'vue-router';
 import { mdiSwapHorizontal, mdiContentCopy } from '@mdi/js';
@@ -14,8 +14,6 @@ import ScreenHeader from '@/components/ScreenHeader.vue';
 
 const nav = useRouter();
 const GITHUB = 'https://github.com/satodu/panda-iptv';
-const PIX = 'sato.du@gmail.com';
-const KOFI = 'https://ko-fi.com/retro_panda';
 onMounted(() => focusFirst());
 
 const langs: Array<{ code: Locale; short: string; flag: string; key: string }> = [
@@ -72,15 +70,6 @@ function changeServer() { clearSession(); nav.replace('/login'); }
           <div><p class="t-title" style="font-size: 17px">{{ t('settings.app_name') }}</p><p class="t-mono" style="font-size: 11px; margin-top: 2px">{{ t('settings.version') }} {{ appVersion }} // {{ t('settings.platform') }}: SAMSUNG TIZEN / LG WEBOS</p></div></div>
         <BrutalistButton :label="t('settings.github_label')" secondary :icon="mdiContentCopy" style="width: 100%; margin-top: 16px" @press="copy(GITHUB, t('settings.copied_url'))" />
         <p class="t-mono url" style="margin-top: 8px">{{ GITHUB }}</p>
-      </BentoCard>
-
-      <h2 class="t-section sec" style="margin-top: 28px">{{ t('settings.donation_section') }}</h2>
-      <BentoCard :interactive="false" padding="16px">
-        <p class="t-body muted" style="font-size: 13px">{{ t('settings.donation_subtitle') }}</p>
-        <p class="t-mono" style="margin-top: 14px; font-size: 10px">CHAVE PIX (E-MAIL):</p><p class="t-mono" style="font-size: 13px; color: var(--text-primary)">{{ PIX }}</p>
-        <BrutalistButton :label="t('settings.donation_pix')" :icon="mdiContentCopy" style="width: 100%; margin-top: 12px" @press="copy(PIX, t('settings.pix_copied'))" />
-        <BrutalistButton label="Copiar link GitHub Sponsors" secondary :icon="mdiContentCopy" style="width: 100%; margin-top: 10px" @press="copy('https://github.com/sponsors/satodu', t('settings.copied_url'))" />
-        <BrutalistButton :label="t('settings.donation_kofi')" secondary :icon="mdiContentCopy" style="width: 100%; margin-top: 10px" @press="copy(KOFI, t('settings.copied_url'))" />
       </BentoCard>
     </div></main>
   </div>

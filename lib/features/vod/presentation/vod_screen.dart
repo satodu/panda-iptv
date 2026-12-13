@@ -30,6 +30,7 @@ class _VodScreenState extends State<VodScreen> {
   final TextEditingController _searchController = TextEditingController();
   Timer? _debounceTimer;
   bool _isSearchExpanded = false;
+  bool _hadSearchText = false;
 
   @override
   void initState() {
@@ -47,6 +48,7 @@ class _VodScreenState extends State<VodScreen> {
   }
 
   void _performSearch(String val, VodProvider vod) {
+    _hadSearchText = val.isNotEmpty;
     _debounceTimer?.cancel();
     vod.setSearchQuery(val.trim());
     setState(() {});
@@ -57,10 +59,14 @@ class _VodScreenState extends State<VodScreen> {
     if (val.trim().isEmpty && vod.searchQuery.isNotEmpty) {
       vod.setSearchQuery('');
     }
-    setState(() {});
+    // Só o botão de limpar depende do texto: evita redesenhar a grade a cada letra
+    if (val.isNotEmpty != _hadSearchText) {
+      setState(() => _hadSearchText = val.isNotEmpty);
+    }
   }
 
   void _clearSearch(VodProvider vod) {
+    _hadSearchText = false;
     _debounceTimer?.cancel();
     _searchController.clear();
     vod.setSearchQuery('');
@@ -78,7 +84,7 @@ class _VodScreenState extends State<VodScreen> {
   Widget build(BuildContext context) {
     final vod = context.watch<VodProvider>();
     final account = context.watch<AuthProvider>().currentAccount;
-    final isNarrow = MediaQuery.of(context).size.width < 600;
+    final isNarrow = MediaQuery.sizeOf(context).width < 600;
 
     return PopScope(
       canPop: true,

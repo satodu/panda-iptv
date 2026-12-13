@@ -229,7 +229,7 @@ class _SeriesDetailScreenState extends State<SeriesDetailScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final isLandscape = MediaQuery.of(context).orientation == Orientation.landscape;
+    final isLandscape = MediaQuery.orientationOf(context) == Orientation.landscape;
     final title = (widget.item.name).toUpperCase().endsWith('.')
         ? widget.item.name.toUpperCase()
         : '${widget.item.name.toUpperCase()}.';
@@ -239,7 +239,7 @@ class _SeriesDetailScreenState extends State<SeriesDetailScreen> {
     final plot = _detail?.plot ?? widget.item.plot ?? 'Sem sinopse disponível.';
     final rating = _detail?.rating != null && _detail!.rating > 0 ? _detail!.rating : widget.item.rating;
 
-    final isNarrow = MediaQuery.of(context).size.width < 600;
+    final isNarrow = MediaQuery.sizeOf(context).width < 600;
 
     return Scaffold(
       backgroundColor: AppColors.canvas,

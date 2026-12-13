@@ -30,6 +30,7 @@ class _SeriesScreenState extends State<SeriesScreen> {
   final TextEditingController _searchController = TextEditingController();
   Timer? _debounceTimer;
   bool _isSearchExpanded = false;
+  bool _hadSearchText = false;
 
   @override
   void initState() {
@@ -47,6 +48,7 @@ class _SeriesScreenState extends State<SeriesScreen> {
   }
 
   void _performSearch(String val, SeriesProvider seriesProv) {
+    _hadSearchText = val.isNotEmpty;
     _debounceTimer?.cancel();
     seriesProv.setSearchQuery(val.trim());
     setState(() {});
@@ -57,10 +59,14 @@ class _SeriesScreenState extends State<SeriesScreen> {
     if (val.trim().isEmpty && seriesProv.searchQuery.isNotEmpty) {
       seriesProv.setSearchQuery('');
     }
-    setState(() {});
+    // Só o botão de limpar depende do texto: evita redesenhar a grade a cada letra
+    if (val.isNotEmpty != _hadSearchText) {
+      setState(() => _hadSearchText = val.isNotEmpty);
+    }
   }
 
   void _clearSearch(SeriesProvider seriesProv) {
+    _hadSearchText = false;
     _debounceTimer?.cancel();
     _searchController.clear();
     seriesProv.setSearchQuery('');
@@ -78,7 +84,7 @@ class _SeriesScreenState extends State<SeriesScreen> {
   Widget build(BuildContext context) {
     final seriesProv = context.watch<SeriesProvider>();
     final account = context.watch<AuthProvider>().currentAccount;
-    final isNarrow = MediaQuery.of(context).size.width < 600;
+    final isNarrow = MediaQuery.sizeOf(context).width < 600;
 
     return PopScope(
       canPop: true,
