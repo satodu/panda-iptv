@@ -18,8 +18,6 @@
     "clear_search_filters": "CLEAR SEARCH & FILTERS."
   },
   "auth": {
-    "native_keyboard_on": "KEYBOARD STUCK? USE NATIVE MODE.",
-    "native_keyboard_off": "BACK TO DEFAULT KEYBOARD.",
     "title": "RESTRICTED ACCESS.",
     "server": "SERVER",
     "username": "USERNAME",

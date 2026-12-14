@@ -30,6 +30,16 @@ void main() {
     rootBundle.clear();
   });
 
+  for (final isTv in [true, false]) {
+    test('liga o teclado nativo somente em TV (isTv: $isTv)', () async {
+      TestWidgetsFlutterBinding.ensureInitialized();
+      TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+          .setMockMethodCallHandler(channel, (_) async => isTv);
+      await NativeKeyboard.load();
+      expect(NativeKeyboard.enabled.value, isTv);
+    });
+  }
+
   testWidgets('modo padrão não usa o diálogo nativo', (tester) async {
     var calls = 0;
     tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(channel,

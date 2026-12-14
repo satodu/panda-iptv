@@ -1,6 +1,10 @@
 package com.pandaiptv.panda_iptv
 
 import android.app.AlertDialog
+import android.app.UiModeManager
+import android.content.Context
+import android.content.pm.PackageManager
+import android.content.res.Configuration
 import android.text.InputType
 import android.view.KeyEvent
 import android.view.WindowManager
@@ -19,8 +23,21 @@ class MainActivity : FlutterActivity() {
         super.configureFlutterEngine(flutterEngine)
         MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "panda_iptv/native_input")
             .setMethodCallHandler { call, result ->
-                if (call.method == "prompt") showInputDialog(call, result) else result.notImplemented()
+                when (call.method) {
+                    "prompt" -> showInputDialog(call, result)
+                    "isTv" -> result.success(isTv())
+                    else -> result.notImplemented()
+                }
             }
+    }
+
+    /** Android TV, Fire TV, or a TV box without a touchscreen. */
+    private fun isTv(): Boolean {
+        val uiMode = getSystemService(Context.UI_MODE_SERVICE) as UiModeManager
+        return uiMode.currentModeType == Configuration.UI_MODE_TYPE_TELEVISION ||
+            packageManager.hasSystemFeature(PackageManager.FEATURE_LEANBACK) ||
+            packageManager.hasSystemFeature("amazon.hardware.fire_tv") ||
+            !packageManager.hasSystemFeature(PackageManager.FEATURE_TOUCHSCREEN)
     }
 
     /** Text input made only of Android views, for TVs where the keyboard ignores the D-pad over Flutter. */

@@ -18,8 +18,6 @@
     "clear_search_filters": "LIMPIAR BÚSQUEDA Y FILTROS."
   },
   "auth": {
-    "native_keyboard_on": "¿TECLADO BLOQUEADO? MODO NATIVO.",
-    "native_keyboard_off": "VOLVER AL TECLADO ESTÁNDAR.",
     "title": "ACCESO RESTRINGIDO.",
     "server": "SERVIDOR",
     "username": "USUARIO",

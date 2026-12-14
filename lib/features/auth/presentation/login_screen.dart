@@ -634,27 +634,6 @@ class _LoginScreenState extends State<LoginScreen> {
             hasGlow: false,
             onPressed: _submit,
           ),
-
-          // 6. Alternativa de digitação (só Android)
-          if (NativeKeyboard.isSupported) ...[
-            const SizedBox(height: 10),
-            ValueListenableBuilder<bool>(
-              valueListenable: NativeKeyboard.enabled,
-              builder: (context, native, _) => BrutalistButton(
-                label: context.tr(native
-                    ? 'auth.native_keyboard_off'
-                    : 'auth.native_keyboard_on'),
-                icon: Icons.keyboard_outlined,
-                isSecondary: true,
-                hasGlow: false,
-                height: 38,
-                fontSize: 10,
-                padding: const EdgeInsets.symmetric(horizontal: 10),
-                autoScrollOnFocus: true,
-                onPressed: () => NativeKeyboard.setEnabled(!native),
-              ),
-            ),
-          ],
         ],
       ),
     );

@@ -1,32 +1,20 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
-import 'package:shared_preferences/shared_preferences.dart';
 
 /// Modo de digitação nativo do Android (AlertDialog + EditText).
 /// Contorna TVs em que o D-pad não navega no teclado virtual sobre um TextField
-/// do Flutter (flutter/flutter#125541 e #154924). Desligado por padrão: o
-/// usuário liga na tela de login e vale para o app inteiro.
+/// do Flutter (flutter/flutter#125541 e #154924). Ligado automaticamente em TVs;
+/// celulares e tablets usam o teclado padrão do Flutter.
 class NativeKeyboard {
   static const _channel = MethodChannel('panda_iptv/native_input');
-  static const _prefsKey = 'panda_native_keyboard';
 
   static final enabled = ValueNotifier<bool>(false);
 
-  static bool get isSupported =>
-      !kIsWeb && defaultTargetPlatform == TargetPlatform.android;
-
   static Future<void> load() async {
-    if (!isSupported) return;
+    if (kIsWeb || defaultTargetPlatform != TargetPlatform.android) return;
     try {
-      final prefs = await SharedPreferences.getInstance();
-      enabled.value = prefs.getBool(_prefsKey) ?? false;
+      enabled.value = await _channel.invokeMethod<bool>('isTv') ?? false;
     } catch (_) {}
-  }
-
-  static Future<void> setEnabled(bool value) async {
-    enabled.value = value;
-    final prefs = await SharedPreferences.getInstance();
-    await prefs.setBool(_prefsKey, value);
   }
 
   /// Retorna o texto confirmado ou `null` se o usuário cancelar.

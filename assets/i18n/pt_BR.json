@@ -18,8 +18,6 @@
     "clear_search_filters": "LIMPAR BUSCA E FILTROS."
   },
   "auth": {
-    "native_keyboard_on": "TECLADO TRAVOU? USAR MODO NATIVO.",
-    "native_keyboard_off": "VOLTAR AO TECLADO PADRÃO.",
     "title": "ACESSO RESTRITO.",
     "server": "SERVIDOR",
     "username": "USUÁRIO",
